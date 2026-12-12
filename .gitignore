@@ -1,0 +1,15 @@
+catalog-service/target/
+catalog-service/data/
+catalog-service/.mvn/wrapper/maven-wrapper.jar
+scheduling-service/data/
+scheduling-service/bin/
+web/node_modules/
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.mv.db
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

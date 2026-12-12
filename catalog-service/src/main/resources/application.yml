@@ -1,0 +1,40 @@
+server:
+  port: ${PORT:8081}
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: catalog-service
+  datasource:
+    url: jdbc:h2:file:./data/catalog
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+app:
+  seed:
+    enabled: ${SEED_ENABLED:true}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
